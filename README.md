@@ -1,5 +1,7 @@
 # llm-eval-lab
 
+[![tests](https://github.com/hcuffie1/llm-eval-lab/actions/workflows/tests.yml/badge.svg)](https://github.com/hcuffie1/llm-eval-lab/actions/workflows/tests.yml)
+
 Is the new version of an LLM system actually better, and how sure are you?
 
 This repo evaluates a retrieval-augmented question-answering system the way you'd evaluate a product change: on a fixed set of questions with known answers, with paired comparisons, honest intervals, and a check on the grader itself. It compares four versions of a RAG system built on Claude: a small model, a bigger model, less retrieved context, and a prompt that removes permission to say "I don't know."
