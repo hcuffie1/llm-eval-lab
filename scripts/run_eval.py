@@ -241,7 +241,7 @@ def report(cfg, mode, df, rep, runner, items, run_dir, rep_dir, args):
         lab = labels.merge(judged[["system", "qid", "judge_verdict"]], on=["system", "qid"])
         h, j = lab.human_correct.astype(bool).to_numpy(), (lab.judge_verdict == "correct").to_numpy()
         er = stats.judge_error_rates(h, j)
-        who = "simulated human labels (the simulator's truth)" if mode != "live" else "your labels"
+        who = "simulated human labels (the simulator's truth)" if mode != "live" else "hand labels"
         out.append(f"Against {er['n']} {who}: agreement {pct(er['agreement'])}, Cohen's kappa {er['kappa']:.2f}, "
                    f"sensitivity {pct(er['sensitivity'])} (says correct when it is), specificity "
                    f"{pct(er['specificity'])} (says incorrect when it is).\n")
@@ -289,7 +289,7 @@ def report(cfg, mode, df, rep, runner, items, run_dir, rep_dir, args):
         lines.append(f"- `{k}`: accuracy {pp(c['diff'])} [{pp(c['ci'][0])}, {pp(c['ci'][1])}], hallucination "
                      f"{pp(c['hall_diff'])}, verdict **{c['verdict']}**.")
     if corr_rows:
-        lines.append(f"- Judge vs {'your' if mode == 'live' else 'simulated'} human labels: kappa {er['kappa']:.2f}; correcting for judge error moves baseline accuracy "
+        lines.append(f"- Judge vs {'hand' if mode == 'live' else 'simulated human'} labels: kappa {er['kappa']:.2f}; correcting for judge error moves baseline accuracy "
                      f"from {corr_rows[0]['accuracy as judged']} to {corr_rows[0]['corrected for judge error']}.")
     if len(rep):
         lines.append(f"- Repeating the same {vr['items']} questions {vr['repeats']} times: {pct(vr['share_of_items_that_flip'])} "

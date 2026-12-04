@@ -43,8 +43,9 @@ class BM25:
 
     def top_k(self, query: str, k: int) -> list[int]:
         s = self.scores(query)
-        idx = np.argpartition(-s, min(k, len(s) - 1))[:k]
-        return idx[np.argsort(-s[idx], kind="stable")].tolist()
+        # Full stable sort: ties go to the lower paragraph index, so results don't
+        # depend on numpy's partition algorithm (argpartition breaks ties arbitrarily).
+        return np.argsort(-s, kind="stable")[:k].tolist()
 
 
 def recall_at_k(ranked: list[list[int]], gold: list[int], k: int) -> float:

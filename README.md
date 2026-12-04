@@ -9,14 +9,14 @@ The questions come from SQuAD 2.0. Half of them can be answered from the documen
 ## Headline results
 
 <!-- RESULTS:START -->
-_Last run on: SIMULATED systems with known quality on real SQuAD 2.0 questions (`--simulate`)._
+_Last run on: LIVE run on the Claude API._
 
-- Baseline `haiku-k3`: 69.7% accuracy, 30.7% hallucination on unanswerable questions.
-- `sonnet-k3`: accuracy +3.7 pp [-2.4 pp, +9.7 pp], hallucination -5.3 pp, verdict **inconclusive**.
-- `haiku-k1`: accuracy -3.0 pp [-9.6 pp, +3.2 pp], hallucination +1.3 pp, verdict **inconclusive**.
-- `haiku-k3-no-abstain`: accuracy -31.3 pp [-39.2 pp, -23.1 pp], hallucination +69.3 pp, verdict **worse**.
-- Judge vs simulated human labels: kappa 0.76; correcting for judge error moves baseline accuracy from 69.7% to 70.9%.
-- Repeating the same 100 questions 5 times: 18.0% of questions flip between right and wrong.
+- Baseline `haiku-k3`: 75.3% accuracy, 35.3% hallucination on unanswerable questions, $0.14 per 1,000 questions.
+- `sonnet-k3`: accuracy +2.7 pp [-0.7 pp, +6.4 pp], hallucination -6.0 pp, verdict **non-inferior**.
+- `haiku-k1`: accuracy +0.7 pp [-3.4 pp, +4.8 pp], hallucination -9.3 pp, verdict **inconclusive**.
+- `haiku-k3-no-abstain`: accuracy -30.7 pp [-37.2 pp, -24.1 pp], hallucination +64.7 pp, verdict **worse**.
+- Judge vs hand labels: kappa 0.73; correcting for judge error moves baseline accuracy from 75.3% to 76.2%.
+- Repeating the same 100 questions 5 times: 11.0% of questions flip between right and wrong.
 <!-- RESULTS:END -->
 
 Full tables and the chart: [`reports/live/RESULTS.md`](reports/live/RESULTS.md) for the live run, [`reports/simulated/RESULTS.md`](reports/simulated/RESULTS.md) for the offline demo.
@@ -79,7 +79,7 @@ tests/                12 tests
 
 ## Data
 
-Rajpurkar, Jia and Liang, "Know What You Don't Know: Unanswerable Questions for SQuAD," ACL 2018. SQuAD 2.0 is CC BY-SA 4.0. It downloads to `data/` on first run and isn't committed.
+Rajpurkar, Jia and Liang, "Know What You Don't Know: Unanswerable Questions for SQuAD," ACL 2018. SQuAD 2.0 is CC BY-SA 4.0. The dataset downloads to `data/` on first run and isn't committed; the saved runs in `runs/` include its question text and are shared under the same license.
 
 ## License
 
